@@ -7,12 +7,8 @@ from src.presentation.dependencies.database import DbSession
 from src.infrastructure.config.settings import rate_limit_settings
 from src.infrastructure.security.rate_limit import limiter
 from src.presentation.dependencies.auth import CurrentUser
-from src.infrastructure.repositories.sqlalchemy_task_repository import (
-    SQLAlchemyTaskRepository,
-)
-from src.infrastructure.repositories.sqlalchemy_user_repository import (
-    SQLAlchemyUserRepository,
-)
+from src.infrastructure.repositories.sqlalchemy_task_repository import SQLAlchemyTaskRepository
+from src.infrastructure.repositories.sqlalchemy_user_repository import SQLAlchemyUserRepository
 from src.domain.entities.task import Task
 
 router = APIRouter(prefix="/tasks")

@@ -1,16 +1,21 @@
 """Routes for the Auth."""
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter
+from fastapi import Request
+from fastapi import Response
 
 from src.application.use_cases.auth.login import Login
 from src.application.use_cases.auth.register import Register
-from src.infrastructure.config.settings import auth_settings, rate_limit_settings
+from src.infrastructure.config.settings import auth_settings
+from src.infrastructure.config.settings import rate_limit_settings
 from src.infrastructure.repositories.sqlalchemy_user_repository import SQLAlchemyUserRepository
 from src.presentation.dependencies.auth import CurrentUser
 from src.presentation.dependencies.database import DbSession
 from src.infrastructure.security.rate_limit import limiter
 from src.presentation.schemas.auth import LoginRequest
-from src.presentation.schemas.user import CreateUserRequest, UserResponse
+from src.presentation.schemas.user import CreateUserRequest
+from src.presentation.schemas.user import UserResponse
+
 
 router = APIRouter(prefix="/auth")
 

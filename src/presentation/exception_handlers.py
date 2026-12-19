@@ -1,9 +1,11 @@
 """Exception handlers that translate domain errors into HTTP responses."""
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
+from fastapi import Request
 from fastapi.responses import JSONResponse
 
-from src.domain.exceptions import AlreadyExistsError, NotFoundError
+from src.domain.exceptions import NotFoundError
+from src.domain.exceptions import AlreadyExistsError
 
 
 def register_exception_handlers(app: FastAPI) -> None:

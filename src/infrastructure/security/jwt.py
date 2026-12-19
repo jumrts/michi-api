@@ -1,8 +1,10 @@
 """JWT utilities."""
 
-from datetime import UTC, datetime, timedelta
-
 import jwt
+
+from datetime import UTC
+from datetime import datetime
+from datetime import timedelta
 
 from src.infrastructure.config.settings import auth_settings
 

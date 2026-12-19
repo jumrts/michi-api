@@ -1,8 +1,9 @@
 """Authentication dependencies."""
 
 from typing import Annotated
-
-from fastapi import Depends, HTTPException, Request
+from fastapi import Depends
+from fastapi import HTTPException
+from fastapi import Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.domain.entities.user import User  

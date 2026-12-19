@@ -7,7 +7,8 @@ from src.infrastructure.security.rate_limit import limiter
 from src.presentation.dependencies.auth import CurrentUser
 from src.presentation.dependencies.database import DbSession
 from src.presentation.dependencies.database import DbSession
-from src.presentation.schemas.income import CreateIncomeRequest, IncomeResponse
+from src.presentation.schemas.income import CreateIncomeRequest
+from src.presentation.schemas.income import IncomeResponse
 from src.application.use_cases.incomes.income import Income
 from src.infrastructure.repositories.sqlalchemy_user_repository import SQLAlchemyUserRepository
 from src.infrastructure.repositories.sqlalchemy_income_repository import SQLAlchemyIncomeRepository

@@ -1,7 +1,7 @@
 """The schemas user."""
 
-from pydantic import BaseModel, EmailStr
-
+from pydantic import BaseModel
+from pydantic import EmailStr
 
 class CreateUserRequest(BaseModel):
     """The request schema for creating a new user.

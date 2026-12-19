@@ -1,8 +1,8 @@
 """Settings for the API Michi."""
 
 from pydantic import Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
-
+from pydantic_settings import BaseSettings
+from pydantic_settings import SettingsConfigDict
 
 class AppSettings(BaseSettings):
     """Settings for the API Michi."""
