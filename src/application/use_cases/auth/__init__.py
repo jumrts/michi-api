@@ -1,1 +1,1 @@
-"""The use cases for the authentication."""
+"""Casos de uso do fluxo de autenticação."""

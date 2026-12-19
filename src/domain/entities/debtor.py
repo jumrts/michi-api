@@ -1,19 +1,19 @@
-"""The Debtor entity."""
+"""Entidade que representa um devedor."""
 
 from dataclasses import dataclass
 
 
 @dataclass
 class Debtor:
-    """A debtor represents a person or entity that owes money to another person or entity.
+    """Representa uma pessoa ou entidade que possui uma dívida com outra pessoa ou entidade.
 
-    Attributes:
+    Atributos:
         name: str
-            The name of the debtor.
+            O nome do devedor.
         user_id: int
-            The ID of the user who created the debtor.
+            O ID do usuário que cadastrou o devedor.
         is_me: bool
-            Whether the debtor is the user themselves or not.
+            Indica se o próprio usuário é o devedor.
     """
 
     name: str

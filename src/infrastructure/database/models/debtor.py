@@ -1,4 +1,4 @@
-"""The Debtor model."""
+"""Modelo que representa um devedor."""
 
 from typing import TYPE_CHECKING
 
@@ -15,17 +15,17 @@ if TYPE_CHECKING:
 
 
 class DebtorModel(Base):
-    """ "The Debtor model.
+    """Representa um devedor no banco de dados.
 
-    Attributes:
+    Atributos:
         id: Mapped[int]
-            The ID of the debtor.
+            O ID do devedor.
         name: Mapped[str]
-            The name of the debtor.
+            O nome do devedor.
         user_id: Mapped[int]
-            The ID of the user who created the debtor.
+            O ID do usuário que cadastrou o devedor.
         is_me: Mapped[bool]
-            Whether the debtor is the user or not.
+            Indica se o próprio usuário é o devedor.
     """
 
     __tablename__ = "debtors"

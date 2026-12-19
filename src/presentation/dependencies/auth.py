@@ -1,4 +1,4 @@
-"""Authentication dependencies."""
+"""Dependências relacionadas à autenticação de usuários."""
 
 from typing import Annotated
 from fastapi import Depends
@@ -16,7 +16,7 @@ async def get_current_user(
     request: Request,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> User:
-    """Return the authenticated user or raise 401."""
+    """Recupera o usuário autenticado ou retorna um erro HTTP 401."""
     token = request.cookies.get("access_token")
     if token is None:
         raise HTTPException(status_code=401, detail="Not authenticated")

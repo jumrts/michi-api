@@ -1,4 +1,4 @@
-"""The Task entity."""
+"""Entidade que representa uma tarefa."""
 
 from dataclasses import dataclass
 
@@ -6,17 +6,17 @@ from dataclasses import dataclass
 @dataclass
 class Task:
     """
-    A task represents a unit of work that needs to be completed.
+    Representa uma atividade que precisa ser realizada.
 
-    Attributes:
+    Atributos:
         title: str
-            The title of the task.
-        due_date: datetime
-            The due date of the task.
+            O título da tarefa.
+        due_date: str
+            A data de vencimento da tarefa.
         completed: bool
-            Whether the task is completed or not.
+            Indica se a tarefa foi concluída.
         id: int | None
-            The task ID. None until it is saved.
+            O ID da tarefa. Permanece None até que seja salva no banco de dados.
     """
 
     title: str
@@ -24,9 +24,8 @@ class Task:
     completed: bool
     id: int | None = None
 
-
     def complete(self) -> None:
-        """Mark the task as completed."""
+        """Marca a tarefa como concluída."""
         if self.completed:
             raise ValueError("Task is already completed")
         self.completed = True

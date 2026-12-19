@@ -1,4 +1,4 @@
-"""Login use case."""
+"""Caso de uso de login."""
 
 from src.domain.entities.user import User
 from src.domain.exceptions import InvalidCredentialsError
@@ -7,33 +7,46 @@ from src.infrastructure.security.password import verify_password
 
 
 class Login:
-    """Login a user."""
+    """
+    Autentica um usuário.
+
+    Busca o usuário pelo e-mail, confere a senha informada com o hash
+    armazenado e, se estiver correta, gera o token de acesso.
+    """
 
     def __init__(self, user_repository):
-        """Initialize the service with the repository."""
+        """Inicializa o caso de uso com o repositório de usuários."""
         self._user_repository = user_repository
 
     async def execute(self, email: str, password: str) -> tuple[User, str]:
-        """Login a user.
+        """
+        Autentica um usuário.
 
-        Arguments:
+        Retorna o mesmo erro tanto para e-mail inexistente quanto para senha
+        incorreta, para não revelar quais e-mails estão cadastrados.
+
+        Argumentos:
             email: str
-                The email of the user.
+                O e-mail do usuário.
             password: str
-                The password of the user.
+                A senha do usuário.
 
-        Returns:
+        Retorna:
             tuple[User, str]
-                The user and the token.
+                O usuário e o token de acesso.
+
+        Levanta:
+            InvalidCredentialsError
+                Se o e-mail não existir ou a senha estiver incorreta.
         """
 
         user = await self._user_repository.get_by_email(email)
 
         if not user:
-            raise InvalidCredentialsError("Invalid credentials")
+            raise InvalidCredentialsError("Credenciais inválidas.")
 
         if not verify_password(password, user.password):
-            raise InvalidCredentialsError("Invalid credentials")
+            raise InvalidCredentialsError("Credenciais inválidas.")
 
         token = create_access_token(user.id)
 

@@ -1,4 +1,4 @@
-"""The Category model."""
+"""Modelo que representa uma categoria."""
 
 from typing import TYPE_CHECKING
 
@@ -14,15 +14,15 @@ if TYPE_CHECKING:
 
 
 class CategoryModel(Base):
-    """The Category model.
+    """Representa uma categoria no banco de dados.
 
-    Attributes:
+    Atributos:
         id: Mapped[int]
-            The ID of the category.
+            O ID da categoria.
         name: Mapped[str]
-            The name of the category.
+            O nome da categoria.
         user_id: Mapped[int]
-            The ID of the user who created the category.
+            O ID do usuário que cadastrou a categoria.
     """
 
     __tablename__ = "categories"

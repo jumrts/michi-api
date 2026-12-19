@@ -1,4 +1,4 @@
-"""The Income model."""
+"""Modelo que representa uma receita."""
 
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -15,19 +15,19 @@ if TYPE_CHECKING:
 
 
 class IncomeModel(Base):
-    """The Income model.
+    """Representa uma receita no banco de dados.
 
-    Attributes:
+    Atributos:
         id: Mapped[int]
-            The ID of the income.
+            O ID da receita.
         user_id: Mapped[int]
-            The ID of the user who created the income.
+            O ID do usuário que cadastrou a receita.
         description: Mapped[str]
-            The description of the income.
+            A descrição da receita.
         amount: Mapped[float]
-            The amount of the income.
+            O valor da receita.
         period: Mapped[datetime]
-            The period for which the income is valid.
+            A data de referência da receita.
     """
 
     __tablename__ = "incomes"

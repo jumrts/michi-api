@@ -1,1 +1,1 @@
-"""API routes for the presentation layer."""
+"""Rotas da API responsáveis pela camada de apresentação."""

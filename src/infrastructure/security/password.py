@@ -1,4 +1,4 @@
-"""Password hashing utilities."""
+"""Utilitários para hash e verificação de senhas."""
 
 from passlib.context import CryptContext
 
@@ -10,34 +10,34 @@ pwd_context = CryptContext(
 
 def hash_password(password: str) -> str:
     """
-    Hash a password.
+    Gera o hash de uma senha.
 
-    Arguments:
+    Argumentos:
         password: str
-            The password to hash.
+            A senha para gerar o hash.
 
-    Returns:
+    Retorna:
         str
-            The hashed password.
+            O hash da senha.
     """
     if len(password.encode("utf-8")) > 72:
-        raise ValueError("Password must be at most 72 bytes")
+        raise ValueError("A senha deve ter no máximo 72 bytes")
 
     return pwd_context.hash(password)
 
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
     """
-    Check if a password matches a hashed password.
+    Verifica se uma senha corresponde a um hash.
 
-    Arguments:
+    Argumentos:
         plain_password: str
-            The plain password to check.
+            A senha em texto puro a ser verificada.
         password_hash: str
-            The hashed password to check.
+            O hash da senha a ser comparado.
 
-    Returns:
+    Retorna:
         bool
-            True if the password matches, False otherwise.
+            True se a senha corresponder ao hash, False caso contrário.
     """
     return pwd_context.verify(plain_password, password_hash)

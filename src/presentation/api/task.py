@@ -1,4 +1,4 @@
-"""Routes for the Task entity."""
+"""Rotas para as operações relacionadas à entidade de tarefas."""
 
 from fastapi import APIRouter
 
@@ -23,19 +23,21 @@ async def create_task(
     db: DbSession,
 ) -> Task:
     """
-    Create a new task.
+    Cadastra uma nova tarefa.
 
-    Arguments:
+    Argumentos:
         title: str
-            The title of the task.
+            O título da tarefa.
+        user: CurrentUser
+            O usuário autenticado responsável pelo cadastro.
         due_date: str
-            The due date of the task.
-        user_id: str
-            The ID of the user who created the task.
+            A data limite para conclusão da tarefa.
+        db: DbSession
+            A sessão do banco de dados.
 
-    Returns:
+    Retorna:
         Task
-            The created task.
+            A tarefa cadastrada.
     """
     return await CreateTask(
         task_repository=SQLAlchemyTaskRepository(db),

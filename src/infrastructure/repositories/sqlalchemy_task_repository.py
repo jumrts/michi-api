@@ -1,4 +1,4 @@
-"""SQLAlchemy implementation of the Task repository."""
+"""Implementação do repositório de tarefas utilizando SQLAlchemy."""
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -8,24 +8,24 @@ from src.infrastructure.database.models.task import TaskModel
 
 
 class SQLAlchemyTaskRepository(TaskRepository):
-    """The SQLAlchemy implementation of the Task repository."""
+    """Implementação do repositório de tarefas utilizando SQLAlchemy."""
 
     def __init__(self, db: AsyncSession):
         self.db = db
 
     async def create(self, task: Task, user_id: str) -> Task:
         """
-        Create a new task.
+        Cria uma nova tarefa.
 
-        Arguments:
+        Argumentos:
             task: Task
-                The task to create.
+                A tarefa a ser criada.
             user_id: str
-                The ID of the user who created the task.
+                O ID do usuário que criou a tarefa.
 
-        Returns:
+        Retorna:
             Task
-                The created task.
+                A tarefa criada.
         """
         model = TaskModel(
             user_id=user_id,

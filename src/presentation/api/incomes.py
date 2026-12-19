@@ -1,4 +1,4 @@
-"""Routes for the Incomes actions."""
+"""Rotas para as operações relacionadas a receitas."""
 
 from fastapi import APIRouter, Request
 
@@ -24,19 +24,21 @@ async def create(
     db: DbSession,
 ) -> IncomeResponse:
     """
-    Create a new task.
+    Cadastra uma nova receita.
 
-    Arguments:
-        title: str
-            The title of the task.
-        due_date: str
-            The due date of the task.
-        user_id: str
-            The ID of the user who created the task.
+    Argumentos:
+        request: Request
+            O objeto que representa a requisição HTTP.
+        data: CreateIncomeRequest
+            Os dados da receita, incluindo descrição, valor e período.
+        user: CurrentUser
+            O usuário autenticado responsável pelo cadastro.
+        db: DbSession
+            A sessão do banco de dados.
 
-    Returns:
-        Task
-            The created task.
+    Retorna:
+        IncomeResponse
+            Os dados da receita cadastrada.
     """
     return await Income(
         user_repository=SQLAlchemyUserRepository(db),

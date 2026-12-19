@@ -1,1 +1,1 @@
-"""The use cases for the Income entity."""
+"""Casos de uso da entidade de receita."""

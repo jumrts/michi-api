@@ -1,1 +1,1 @@
-"""Repositories per entity."""
+"""Repositórios por entidade."""

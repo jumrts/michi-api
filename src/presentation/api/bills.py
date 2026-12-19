@@ -1,4 +1,4 @@
-"""Routes for the Bill`s actions."""
+"""Rotas para as operações relacionadas a cobranças."""
 
 from fastapi import APIRouter
 

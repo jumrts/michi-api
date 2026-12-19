@@ -1,4 +1,4 @@
-"""Create income use case."""
+"""Caso de uso de criação de receita."""
 
 from src.domain.contracts.user_repository import UserRepository
 from src.domain.contracts.income_repository import IncomeRepository
@@ -9,13 +9,13 @@ from src.domain.exceptions import NotFoundError
 
 
 class Income:
-    """Create a new income."""
+    """Cria uma nova receita."""
 
     def __init__(
         self,
         user_repository: UserRepository,
         income_repository: IncomeRepository
-    ) -> None: 
+    ) -> None:
         self.user_repository = user_repository
         self.income_repository = income_repository
 
@@ -25,28 +25,28 @@ class Income:
         description: str,
         amount: Decimal,
         period: date
-    ) -> Income: 
+    ) -> Income:
         """
-        Create a new income.
+        Cria uma nova receita.
 
-        Arguments:
+        Argumentos:
             user_id: int
-                The ID of the income's owner.
+                O ID do proprietário da receita.
             description: str
-                The income description.
+                A descrição da receita.
             amount: Decimal
-                The value of income.
+                O valor da receita.
             period: date
-                The received income date.
+                A data de recebimento da receita.
 
-        Returns:
+        Retorna:
             Income
-                The created income.
+                A receita criada.
         """
         user = await self.user_repository.get_by_id(user_id)
 
         if user is None:
-            raise NotFoundError("User not found")
+            raise NotFoundError("Usuário não encotrado.")
 
         income = Income(
             user_id=user_id,

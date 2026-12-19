@@ -1,4 +1,4 @@
-"""Database dependencies."""
+"""Dependências relacionadas ao banco de dados."""
 
 from collections.abc import AsyncGenerator
 from typing import Annotated
@@ -9,7 +9,7 @@ from src.infrastructure.database.session import async_session_factory
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    """Yield a database session for the duration of a request."""
+    """Disponibiliza uma sessão do banco de dados durante a execução de uma requisição."""
     async with async_session_factory() as session:
         yield session
 

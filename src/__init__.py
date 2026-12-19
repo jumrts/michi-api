@@ -1,1 +1,1 @@
-"""API Michi."""
+"""Pacote principal da API Michi."""

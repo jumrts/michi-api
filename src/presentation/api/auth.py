@@ -1,4 +1,4 @@
-"""Routes for the Auth."""
+"""Rotas de autenticação da API."""
 
 from fastapi import APIRouter
 from fastapi import Request
@@ -29,19 +29,17 @@ async def register(
     db: DbSession,
 ) -> UserResponse:
     """
-    Register a new user.
+    Registra um novo usuário.
 
-    Arguments:
-        name: str
-            The name of the user.
-        email: str
-            The email of the user.
-        password: str
-            The password of the user.
+    Argumentos:
+        data: CreateUserRequest
+            Os dados do usuário, incluindo nome, e-mail e senha.
+        db: DbSession
+            A sessão do banco de dados.
 
-    Returns:
+    Retorna:
         UserResponse
-            The user.
+            Os dados do usuário cadastrado.
     """
     user = await Register(user_repository=SQLAlchemyUserRepository(db)).execute(
         name=data.name, email=data.email, password=data.password
@@ -63,20 +61,20 @@ async def login(
     db: DbSession,
 ) -> UserResponse:
     """
-    Login a user.
+    Autentica um usuário e configura um cookie com o token de acesso.
 
-    Set a cookie with the access token to
-    be used in the future requests.
+    O cookie contém o token JWT utilizado para autenticar as próximas
+    requisições do usuário.
 
-    Arguments:
-        email: str
-            The email of the user.
-        password: str
-            The password of the user.
+    Argumentos:
+        data: LoginRequest
+            As credenciais de acesso do usuário.
+        db: DbSession
+            A sessão do banco de dados.
 
-    Returns:
+    Retorna:
         UserResponse
-            The user.
+            Os dados do usuário autenticado.
     """
     user, token = await Login(user_repository=SQLAlchemyUserRepository(db)).execute(
         email=data.email, password=data.password
@@ -103,19 +101,19 @@ async def login(
 @limiter.limit(rate_limit_settings.default_limit)
 async def get_me(request: Request, user: CurrentUser) -> UserResponse:
     """
-    Get the current user.
+    Recupera os dados do usuário autenticado.
 
-    Get the cookie from the request and decode it to get the user ID.
-    Then get the user from the database using the user ID.
+    Obtém o cookie da requisição, decodifica o token JWT para identificar
+    o usuário e utiliza seu ID para recuperar seus dados.
 
-    Arguments:
+    Argumentos:
         request: Request
-            The request object.
+            O objeto que representa a requisição HTTP.
         user: CurrentUser
-            The user authenticated.
+            O usuário autenticado.
 
-    Returns:
+    Retorna:
         UserResponse
-            The user.
+            Os dados do usuário autenticado.
     """
     return UserResponse(id=str(user.id), name=user.name, email=user.email)

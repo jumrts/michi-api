@@ -1,4 +1,4 @@
-"""The Income entity."""
+"""Entidade que representa uma receita."""
 
 from dataclasses import dataclass
 from datetime import date
@@ -7,19 +7,19 @@ from decimal import Decimal
 
 @dataclass
 class Income:
-    """An income represents a financial transaction that increases the user's wealth.
+    """Representa uma transação financeira que aumenta o patrimônio do usuário.
 
-    Attributes:
+    Atributos:
         user_id: int
-            The ID of the user who created the income.
+            O ID do usuário que cadastrou a receita.
         description: str
-            The description of the income.
+            A descrição da receita.
         amount: Decimal
-            The amount of the income.
+            O valor da receita.
         period: date
-            The period for which the income is valid.
+            O período ao qual a receita se refere.
         id: int | None
-            The income ID. None until it is saved.
+            O ID da receita. Permanece None até que seja salva no banco de dados.
     """
 
     user_id: int

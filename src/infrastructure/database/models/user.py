@@ -1,4 +1,4 @@
-"""The User model."""
+"""Modelo que representa um usuário."""
 
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -20,21 +20,31 @@ if TYPE_CHECKING:
 
 class UserModel(Base):
     """
-    The User model.
+    Representa um usuário no banco de dados.
 
-    Attributes:
+    Atributos:
         id: Mapped[int]
-            The ID of the user.
-        name: string
-            The name of the user.
-        email: string
-            The email of the user.
-        password: string
-            The password of the user.
+            O ID do usuário.
+        name: Mapped[str]
+            O nome do usuário.
+        email: Mapped[str]
+            O endereço de e-mail do usuário.
+        password: Mapped[str]
+            A senha do usuário.
         created_at: Mapped[datetime]
-            The date and time the user was created.
+            A data e hora em que o usuário foi criado.
         updated_at: Mapped[datetime]
-            The date and time the user was last updated.
+            A data e hora da última atualização do usuário.
+        tasks: Mapped[list[TaskModel]]
+            A lista de tarefas cadastradas pelo usuário.
+        debtors: Mapped[list[DebtorModel]]
+            A lista de devedores associados ao usuário.
+        incomes: Mapped[list[IncomeModel]]
+            A lista de receitas cadastradas pelo usuário.
+        categories: Mapped[list[CategoryModel]]
+            A lista de categorias cadastradas pelo usuário.
+        settlements: Mapped[list[SettlementModel]]
+            A lista de acertos associados ao usuário.
     """
 
     __tablename__ = "users"

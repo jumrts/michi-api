@@ -1,1 +1,1 @@
-"""The use cases for the Task entity."""
+"""Casos de uso da entidade de tarefas."""

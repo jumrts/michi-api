@@ -1,4 +1,4 @@
-"""The main entry point for the API."""
+"""Ponto de entrada da aplicação API Michi."""
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware

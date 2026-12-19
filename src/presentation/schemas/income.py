@@ -1,4 +1,4 @@
-"""The income's schemas."""
+"""Esquemas de dados relacionados às receitas."""
 
 from pydantic import BaseModel
 from datetime import date
@@ -6,15 +6,15 @@ from decimal import Decimal
 
 
 class CreateIncomeRequest(BaseModel):
-    """The request schema to create a income register.
+    """Esquema de requisição para cadastrar uma nova receita.
 
-    Attributes:
+    Atributos:
         description: str
-            The description of the income.
+            A descrição da receita.
         amount: float
-            The amount of the income.
+            O valor da receita.
         period: date
-            The date of the income.
+            A data de referência da receita.
     """
 
     description: str
@@ -23,17 +23,17 @@ class CreateIncomeRequest(BaseModel):
 
 
 class IncomeResponse(BaseModel):
-    """The response schema for an income.
-    
-    Attributes:
-        id: 
-            The income id.
+    """Esquema de resposta de uma receita.
+
+    Atributos:
+        id: str
+            O ID da receita.
         description: str
-            The description of the income.
-        amount: float
-            The amount of the income.
+            A descrição da receita.
+        amount: Decimal
+            O valor da receita.
         period: date
-            The date of the income.
+            A data de referência da receita.
     """
 
     id: str

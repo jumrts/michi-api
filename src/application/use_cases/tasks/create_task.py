@@ -1,4 +1,4 @@
-"""Create task use case."""
+"""Caso de uso de criação de tarefa."""
 
 from datetime import date
 
@@ -9,7 +9,7 @@ from src.domain.exceptions import NotFoundError
 
 
 class CreateTask:
-    """Create a new task."""
+    """Cria uma nova tarefa."""
 
     def __init__(
         self,
@@ -26,24 +26,24 @@ class CreateTask:
         user_id: int,
     ) -> Task:
         """
-        Create a new task.
+        Cria uma nova tarefa.
 
-        Arguments:
+        Argumentos:
             title: str
-                The title of the task.
+                O título da tarefa.
             due_date: date
-                The due date of the task.
+                A data de vencimento da tarefa.
             user_id: int
-                The ID of the user who created the task.
+                O ID do usuário que criou a tarefa.
 
-        Returns:
+        Retorna:
             Task
-                The created task.
+                A tarefa criada.
         """
         user = await self.user_repository.get_by_id(user_id)
 
         if user is None:
-            raise NotFoundError("User not found")
+            raise NotFoundError("Usuário não encontrado.")
 
         task = Task(
             title=title,

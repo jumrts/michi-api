@@ -1,4 +1,4 @@
-"""JWT utilities."""
+"""Utilitários para gerenciamento de tokens JWT."""
 
 import jwt
 
@@ -10,7 +10,7 @@ from src.infrastructure.config.settings import auth_settings
 
 
 def create_access_token(user_id: int) -> str:
-    """Create a JWT access token."""
+    """Cria um token de acesso JWT."""
     expires_at = datetime.now(UTC) + timedelta(seconds=auth_settings.expiration_seconds)
 
     payload = {
@@ -26,7 +26,7 @@ def create_access_token(user_id: int) -> str:
 
 
 def decode_access_token(token: str) -> int:
-    """Decode a JWT access token."""
+    """Decodifica um token de acesso JWT."""
     try:
         payload = jwt.decode(
             token, auth_settings.secret_key, algorithms=[auth_settings.algorithm]

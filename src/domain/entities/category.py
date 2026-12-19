@@ -1,17 +1,17 @@
-"""The Category entity."""
+"""Entidade que representa uma categoria."""
 
 from dataclasses import dataclass
 
 
 @dataclass
 class Category:
-    """A category represent the type of debt.
+    """Representa uma categoria.
 
-    Attributes:
+    Atributos:
         name: str
-            The name of the debtor.
+            O nome da categoria.
         user_id: int
-            The ID of the user who created the debtor.
+            O ID do usuário que criou a categoria.
     """
 
     name: str
