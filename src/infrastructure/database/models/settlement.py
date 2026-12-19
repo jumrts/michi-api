@@ -7,10 +7,10 @@ from sqlalchemy import ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.infrastructure.database.base import Base
-from src.infrastructure.database.models.debtor import DebtorModel
 
 if TYPE_CHECKING:
     from src.infrastructure.database.models.user import UserModel
+    from src.infrastructure.database.models.debtor import DebtorModel
 
 
 class SettlementModel(Base):

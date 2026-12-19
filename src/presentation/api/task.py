@@ -1,29 +1,30 @@
 """Routes for the Task entity."""
 
-from typing import Annotated
-
-from fastapi import APIRouter, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter
 
 from src.application.use_cases.tasks.create_task import CreateTask
-from src.infrastructure.database.session import get_db
+from src.presentation.dependencies.database import DbSession
+from src.infrastructure.config.settings import rate_limit_settings
+from src.infrastructure.security.rate_limit import limiter
+from src.presentation.dependencies.auth import CurrentUser
 from src.infrastructure.repositories.sqlalchemy_task_repository import (
     SQLAlchemyTaskRepository,
 )
 from src.infrastructure.repositories.sqlalchemy_user_repository import (
     SQLAlchemyUserRepository,
 )
-from src.presentation.api.task import Task
+from src.domain.entities.task import Task
 
 router = APIRouter(prefix="/tasks")
 
 
-@router.post("/create", response_model=Task)
+@router.post("/create")
+@limiter.limit(rate_limit_settings.default_limit)
 async def create_task(
     title: str,
-    user_id: str,
+    user: CurrentUser,
     due_date: str,
-    db: Annotated[AsyncSession, Depends(get_db)],
+    db: DbSession,
 ) -> Task:
     """
     Create a new task.
@@ -40,9 +41,11 @@ async def create_task(
         Task
             The created task.
     """
-    use_case = CreateTask(
+    return await CreateTask(
         task_repository=SQLAlchemyTaskRepository(db),
         user_repository=SQLAlchemyUserRepository(db),
+    ).execute(
+        title=title,
+        due_date=due_date, 
+        user_id=user.id
     )
-
-    return await use_case.execute(title=title, due_date=due_date, user_id=user_id)

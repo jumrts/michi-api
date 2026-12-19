@@ -8,12 +8,12 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.infrastructure.database.base import Base
 from src.infrastructure.database.models.category import CategoryModel
-from src.infrastructure.database.models.debtor import DebtorModel
 from src.infrastructure.database.models.income import IncomeModel
 from src.infrastructure.database.models.settlement import SettlementModel
 
 if TYPE_CHECKING:
     from src.infrastructure.database.models.task import TaskModel
+    from src.infrastructure.database.models.debtor import DebtorModel
 
 
 class UserModel(Base):

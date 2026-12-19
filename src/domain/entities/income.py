@@ -1,7 +1,8 @@
 """The Income entity."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date
+from decimal import Decimal
 
 
 @dataclass
@@ -13,13 +14,16 @@ class Income:
             The ID of the user who created the income.
         description: str
             The description of the income.
-        amount: float
+        amount: Decimal
             The amount of the income.
-        period: datetime
+        period: date
             The period for which the income is valid.
+        id: int | None
+            The income ID. None until it is saved.
     """
 
     user_id: int
     description: str
-    amount: float
-    period: datetime
+    amount: Decimal
+    period: date
+    id: int | None = None

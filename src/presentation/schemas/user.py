@@ -4,8 +4,7 @@ from pydantic import BaseModel, EmailStr
 
 
 class CreateUserRequest(BaseModel):
-    """
-    The request schema for creating a new user.
+    """The request schema for creating a new user.
 
     Attributes:
         name: str
@@ -22,8 +21,7 @@ class CreateUserRequest(BaseModel):
 
 
 class UserResponse(BaseModel):
-    """
-    The response schema for a user.
+    """The response schema for a user.
 
     Attributes:
         id: str

@@ -15,7 +15,7 @@ class CreateTask:
         self,
         task_repository: TaskRepository,
         user_repository: UserRepository,
-    ):
+    ) -> None: 
         self.task_repository = task_repository
         self.user_repository = user_repository
 

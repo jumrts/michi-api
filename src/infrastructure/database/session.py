@@ -33,7 +33,3 @@ async def check_connection() -> None:
             await asyncio.sleep(retry_delay)
             retry_delay *= 2
 
-
-async def get_db() -> AsyncSession:
-    async with async_session_factory() as session:
-        yield session

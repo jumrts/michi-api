@@ -15,11 +15,15 @@ class Task:
             The due date of the task.
         completed: bool
             Whether the task is completed or not.
+        id: int | None
+            The task ID. None until it is saved.
     """
 
     title: str
     due_date: str
     completed: bool
+    id: int | None = None
+
 
     def complete(self) -> None:
         """Mark the task as completed."""
