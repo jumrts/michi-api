@@ -1,1 +1,1 @@
-"""Representation of the objects and their behaviors."""
+"""Define as entidades do domínio e seus respectivos comportamentos."""

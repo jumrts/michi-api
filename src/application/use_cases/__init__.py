@@ -1,1 +1,1 @@
-"""The use cases for the application."""
+"""Casos de uso da aplicação."""

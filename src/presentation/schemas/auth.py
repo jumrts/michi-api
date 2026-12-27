@@ -1,17 +1,17 @@
-"""The schemas auth."""
+"""Esquemas de dados relacionados à autenticação."""
 
 from pydantic import BaseModel
 
 
 class LoginRequest(BaseModel):
     """
-    The request schema for logging in a user.
+    Esquema de requisição para autenticação de um usuário.
 
-    Attributes:
+    Atributos:
         email: str
-            The email of the user.
+            O endereço de e-mail do usuário.
         password: str
-            The password of the user.
+            A senha do usuário.
     """
 
     email: str

@@ -1,106 +1,106 @@
-# Architecture of the Michi API
+# Arquitetura da API Michi
 
-The Michi API follows a Clean Architecture approach, separating business logic
-from frameworks, infrastructure, and external services. Dependencies always
-point inward: `presentation` depends on `application`, which depends on
-`domain`. `infrastructure` also depends on `domain` (by implementing its
-contracts), but `domain` never depends on anything outside itself.
+A API Michi segue uma abordagem de Clean Architecture, separando a lógica de
+negócio de frameworks, infraestrutura e serviços externos. As dependências
+sempre apontam para dentro: `presentation` depende de `application`, que
+depende de `domain`. `infrastructure` também depende de `domain` (ao
+implementar seus contratos), mas `domain` nunca depende de nada fora de si
+mesmo.
 
 ```
 src/
 ├── application/
-│ └── services/
+│   └── services/
 ├── domain/
-│ ├── entities/
-│ └── contracts/
+│   ├── entities/
+│   └── contracts/
 ├── infrastructure/
-│ └── database/
-│ ├── models/
-│ └── repository/
+│   └── database/
+│       ├── models/
+│       └── repository/
 └── presentation/
-└── api/
+    └── api/
 ```
 
 ## Main
 
-The entry point of the application is `main.py`. It is responsible for
-creating the FastAPI app, registering routes, and wiring up dependencies.
-Business logic must never be implemented directly inside `main.py`.
+O ponto de entrada da aplicação é o `main.py`. Ele é responsável por criar a
+aplicação FastAPI, registrar as rotas e conectar as dependências. A lógica de
+negócio nunca deve ser implementada diretamente no `main.py`.
 
 ## Domain
 
-The `domain` layer holds the core business logic of the application. It must
-remain independent from frameworks, databases, and external services — it
-cannot depend on FastAPI, SQLAlchemy, PostgreSQL, or any other
-infrastructure-related technology.
+A camada `domain` contém a lógica de negócio central da aplicação. Ela deve
+permanecer independente de frameworks, bancos de dados e serviços externos —
+não pode depender de FastAPI, SQLAlchemy, PostgreSQL ou qualquer outra
+tecnologia relacionada à infraestrutura.
 
 ### Entities
 
-Entities represent the main business objects of the application. They hold
-state, behavior, and the business rules tied to that state. Examples in
-Michi include `Task`, `Goal`, `Transaction`, and `StudySession`.
+Entities representam os principais objetos de negócio da aplicação. Elas
+guardam estado, comportamento e as regras de negócio ligadas a esse estado.
+Exemplos no Michi incluem `Task`, `Goal`, `Transaction` e `StudySession`.
 
-An entity can combine data and behavior. For example, `Task` holds a
-`complete()` method that enforces the rule that a task cannot be completed
-twice — the rule lives on the entity, not in the layers around it.
+Uma entity pode combinar dados e comportamento. Por exemplo, `Task` possui um
+método `complete()` que garante a regra de que uma tarefa não pode ser
+concluída duas vezes — a regra vive na entity, não nas camadas ao redor.
 
 ### Contracts
 
-Contracts define the interfaces the application layer depends on. They
-describe *what* an implementation must provide, not *how* — for example,
-`TaskRepository` declares `save()` and `get_by_id()` without knowing whether
-the data lives in PostgreSQL, memory, or anywhere else. This is what keeps
-the domain decoupled from any specific persistence technology.
+Contracts definem as interfaces das quais a camada de application depende.
+Eles descrevem *o que* uma implementação deve fornecer, não *como* — por
+exemplo, `TaskRepository` declara `save()` e `get_by_id()` sem saber se os
+dados ficam no PostgreSQL, na memória ou em qualquer outro lugar. É isso que
+mantém o domain desacoplado de qualquer tecnologia de persistência específica.
 
 ## Application
 
-The `application` layer contains the use cases of the system: it orchestrates
-the flow between entities and contracts. Services are grouped by entity
-(e.g. `TaskService`, `GoalService`) rather than one file per use case — each
-service receives its repository contract through the constructor and exposes
-one method per action (`create`, `complete`, `delete`, ...).
+A camada `application` contém os casos de uso do sistema: ela orquestra o
+fluxo entre entities e contracts. Os services são agrupados por entity
+(ex: `TaskService`, `GoalService`) em vez de um arquivo por caso de uso —
+cada service recebe o contrato do seu repository pelo construtor e expõe um
+método por ação (`create`, `complete`, `delete`, ...).
 
-The application layer owns the *flow* of an operation (fetch, validate,
-persist); the *business rules* themselves stay in the domain whenever
-possible — application code should read like a sequence of steps, not a
-place where new rules get invented.
+A camada de application é dona do *fluxo* de uma operação (buscar, validar,
+persistir); as *regras de negócio* em si permanecem no domain sempre que
+possível — o código de application deve ler como uma sequência de passos, não
+como um lugar onde novas regras são inventadas.
 
 ## Infrastructure
 
-The `infrastructure` layer contains the technical implementations the
-application depends on — everything that talks to external systems and
-technologies.
+A camada `infrastructure` contém as implementações técnicas das quais a
+application depende — tudo o que conversa com sistemas e tecnologias externas.
 
 ### Database
 
-The `database` folder holds the SQLAlchemy plumbing: the declarative `Base`
-all models inherit from, the `engine`/session setup (`get_db`), and the
-`models/` themselves — the classes that map directly to database tables
-(e.g. `TaskModel`). This is infrastructure detail; nothing here is imported
-by `domain` or `application`.
+A pasta `database` contém a estrutura do SQLAlchemy: o `Base` declarativo do
+qual todos os models herdam, a configuração de `engine`/sessão (`get_db`) e os
+próprios `models/` — as classes que mapeiam diretamente para tabelas do banco
+(ex: `TaskModel`). Isso é detalhe de infraestrutura; nada aqui é importado por
+`domain` ou `application`.
 
 ### Repositories
 
-Repositories implement the contracts defined by the domain. The domain
-declares the required behavior; infrastructure provides the concrete
-implementation (e.g. `SQLAlchemyTaskRepository`), using the models and
-session from `database/` internally. This separation is what makes it
-possible to swap the persistence technology without touching the core
-business logic.
+Repositories implementam os contracts definidos pelo domain. O domain declara
+o comportamento necessário; a infrastructure fornece a implementação concreta
+(ex: `SQLAlchemyTaskRepository`), usando internamente os models e a sessão de
+`database/`. Essa separação é o que torna possível trocar a tecnologia de
+persistência sem mexer na lógica de negócio central.
+
 ## Presentation
 
-The `presentation` layer exposes the application to the outside world. A
-route's only responsibilities are: receive the request, call the appropriate
-application service, and return the response — no business rules or SQL
-belong here.
+A camada `presentation` expõe a aplicação para o mundo externo. As únicas
+responsabilidades de uma rota são: receber a requisição, chamar o service de
+application apropriado e devolver a resposta — nenhuma regra de negócio ou SQL
+pertence a esta camada.
 
-## Benefits
+## Benefícios
 
-This architecture provides:
+Esta arquitetura proporciona:
 
-- clear separation of responsibilities
-- reduced coupling between business logic and frameworks
-- easier unit testing
-- easier replacement of infrastructure components
-- better maintainability as the project grows
-- a more organized, scalable codebase
+- separação clara de responsabilidades
+- menor acoplamento entre a lógica de negócio e os frameworks
+- testes unitários mais fáceis
+- substituição mais fácil de componentes de infraestrutura
+- melhor manutenibilidade conforme o projeto cresce
+- uma base de código mais organizada e escalável

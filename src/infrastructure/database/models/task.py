@@ -1,4 +1,4 @@
-"""The Task model."""
+"""Modelo que representa uma tarefa."""
 
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -14,23 +14,23 @@ if TYPE_CHECKING:
 
 class TaskModel(Base):
     """
-    The Task model.
+    Representa uma tarefa no banco de dados.
 
-    Attributes:
+    Atributos:
         id: Mapped[int]
-            The ID of the task.
+            O ID da tarefa.
         user_id: Mapped[int]
-            The ID of the user who created the task.
+            O ID do usuário que cadastrou a tarefa.
         title: Mapped[str]
-            The title of the task.
+            O título da tarefa.
         completed: Mapped[bool]
-            Whether the task is completed or not.
+            Indica se a tarefa foi concluída.
         due_date: Mapped[datetime | None]
-            The due date of the task.
+            A data e hora limite para conclusão da tarefa.
         created_at: Mapped[datetime]
-            The date and time the task was created.
+            A data e hora em que a tarefa foi criada.
         updated_at: Mapped[datetime]
-            The date and time the task was last updated.
+            A data e hora da última atualização da tarefa.
     """
 
     __tablename__ = "tasks"

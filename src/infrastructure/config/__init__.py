@@ -1,1 +1,1 @@
-"""Configuration of the API Michi."""
+"""Configuração da API Michi."""

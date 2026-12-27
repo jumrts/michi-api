@@ -1,1 +1,1 @@
-"""Database setup: connection, session management, and ORM models."""
+"""Configuração do banco de dados: conexão, gerenciamento de sessões e modelos ORM."""

@@ -1,4 +1,4 @@
-"""The register use case."""
+"""Caso de uso de registro."""
 
 from src.application.use_cases.users.create_user import CreateUser
 from src.domain.contracts.user_repository import UserRepository
@@ -7,7 +7,7 @@ from src.domain.entities.user import User
 
 class Register:
     def __init__(self, user_repository: UserRepository):
-        """Initialize the service with the repository."""
+        """Inicializa o caso de uso com o repositório de usuários."""
         self._user_repository = user_repository
 
     async def execute(
@@ -17,19 +17,19 @@ class Register:
         password: str,
     ) -> User:
         """
-        Register a new user.
+        Registra um novo usuário.
 
-        Arguments:
+        Argumentos:
             name: str
-                The name of the user.
+                O nome do usuário.
             email: str
-                The email of the user.
+                O e-mail do usuário.
             password: str
-                The password of the user.
+                A senha do usuário.
 
-        Returns:
+        Retorna:
             User
-                The user that was created.
+                O usuário que foi criado.
         """
         user = await CreateUser(user_repository=self._user_repository).execute(
             name=name,

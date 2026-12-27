@@ -1,19 +1,18 @@
-"""The schemas user."""
+"""Esquemas de dados relacionados aos usuários."""
 
 from pydantic import BaseModel, EmailStr
 
 
 class CreateUserRequest(BaseModel):
-    """
-    The request schema for creating a new user.
+    """Esquema de requisição para cadastrar um novo usuário.
 
-    Attributes:
+    Atributos:
         name: str
-            The name of the user.
+            O nome do usuário.
         email: EmailStr
-            The email of the user.
+            O endereço de e-mail do usuário.
         password: str
-            The password of the user.
+            A senha do usuário.
     """
 
     name: str
@@ -22,16 +21,15 @@ class CreateUserRequest(BaseModel):
 
 
 class UserResponse(BaseModel):
-    """
-    The response schema for a user.
+    """Esquema de resposta com os dados de um usuário.
 
-    Attributes:
+    Atributos:
         id: str
-            The id of user.
+            O ID do usuário.
         name: str
-            The name of user.
+            O nome do usuário.
         email: str
-            The email of user.
+            O endereço de e-mail do usuário.
     """
 
     id: str

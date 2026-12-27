@@ -1,1 +1,1 @@
-"""The schemas for the API Michi."""
+"""Esquemas de dados da API Michi."""

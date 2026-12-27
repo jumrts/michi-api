@@ -1,1 +1,1 @@
-"""Nucleus of the API Michi."""
+"""Ponto central da API Michi."""

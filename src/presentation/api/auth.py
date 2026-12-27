@@ -1,19 +1,16 @@
-"""Routes for the Auth."""
+"""Rotas de autenticação da API."""
 
-from typing import Annotated
-
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter, Request, Response
 
 from src.application.use_cases.auth.login import Login
 from src.application.use_cases.auth.register import Register
 from src.infrastructure.config.settings import auth_settings, rate_limit_settings
-from src.infrastructure.database.session import get_db
 from src.infrastructure.repositories.sqlalchemy_user_repository import (
     SQLAlchemyUserRepository,
 )
-from src.infrastructure.security.jwt import decode_access_token
 from src.infrastructure.security.rate_limit import limiter
+from src.presentation.dependencies.auth import CurrentUser
+from src.presentation.dependencies.database import DbSession
 from src.presentation.schemas.auth import LoginRequest
 from src.presentation.schemas.user import CreateUserRequest, UserResponse
 
@@ -26,22 +23,20 @@ async def register(
     request: Request,
     response: Response,
     data: CreateUserRequest,
-    db: Annotated[AsyncSession, Depends(get_db)],
+    db: DbSession,
 ) -> UserResponse:
     """
-    Register a new user.
+    Registra um novo usuário.
 
-    Arguments:
-        name: str
-            The name of the user.
-        email: str
-            The email of the user.
-        password: str
-            The password of the user.
+    Argumentos:
+        data: CreateUserRequest
+            Os dados do usuário, incluindo nome, e-mail e senha.
+        db: DbSession
+            A sessão do banco de dados.
 
-    Returns:
+    Retorna:
         UserResponse
-            The user.
+            Os dados do usuário cadastrado.
     """
     user = await Register(user_repository=SQLAlchemyUserRepository(db)).execute(
         name=data.name, email=data.email, password=data.password
@@ -60,23 +55,23 @@ async def login(
     request: Request,
     response: Response,
     data: LoginRequest,
-    db: Annotated[AsyncSession, Depends(get_db)],
+    db: DbSession,
 ) -> UserResponse:
     """
-    Login a user.
+    Autentica um usuário e configura um cookie com o token de acesso.
 
-    Set a cookie with the access token to
-    be used in the future requests.
+    O cookie contém o token JWT utilizado para autenticar as próximas
+    requisições do usuário.
 
-    Arguments:
-        email: str
-            The email of the user.
-        password: str
-            The password of the user.
+    Argumentos:
+        data: LoginRequest
+            As credenciais de acesso do usuário.
+        db: DbSession
+            A sessão do banco de dados.
 
-    Returns:
+    Retorna:
         UserResponse
-            The user.
+            Os dados do usuário autenticado.
     """
     user, token = await Login(user_repository=SQLAlchemyUserRepository(db)).execute(
         email=data.email, password=data.password
@@ -101,42 +96,21 @@ async def login(
 
 @router.get("/me")
 @limiter.limit(rate_limit_settings.default_limit)
-async def get_me(
-    request: Request,
-    db: Annotated[AsyncSession, Depends(get_db)],
-) -> UserResponse:
+async def get_me(request: Request, user: CurrentUser) -> UserResponse:
     """
-    Get the current user.
+    Recupera os dados do usuário autenticado.
 
-    Get the cookie from the request and decode it to get the user ID.
-    Then get the user from the database using the user ID.
+    Obtém o cookie da requisição, decodifica o token JWT para identificar
+    o usuário e utiliza seu ID para recuperar seus dados.
 
-    Arguments:
+    Argumentos:
         request: Request
-            The request object.
-        db: Annotated[AsyncSession, Depends(get_db)]
-            The database session.
+            O objeto que representa a requisição HTTP.
+        user: CurrentUser
+            O usuário autenticado.
 
-    Returns:
+    Retorna:
         UserResponse
-            The user.
+            Os dados do usuário autenticado.
     """
-    token = request.cookies.get("access_token")
-    if token is None:
-        raise HTTPException(status_code=401, detail="Not authenticated")
-
-    user_id = decode_access_token(token)
-    if user_id is None:
-        raise HTTPException(status_code=401, detail="Invalid or expired token")
-
-    repository = SQLAlchemyUserRepository(db)
-    user = await repository.get_by_id(user_id)
-
-    if user is None:
-        raise HTTPException(status_code=401, detail="User not found")
-
-    return UserResponse(
-        id=str(user.id),
-        name=user.name,
-        email=user.email,
-    )
+    return UserResponse(id=str(user.id), name=user.name, email=user.email)

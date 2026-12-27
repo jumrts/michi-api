@@ -1,11 +1,11 @@
-"""Settings for the API Michi."""
+"""Configurações da API Michi."""
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class AppSettings(BaseSettings):
-    """Settings for the API Michi."""
+    """Configurações da API Michi."""
 
     name: str = "API Michi"
     version: str = "0.1.0"
@@ -29,7 +29,7 @@ class AppSettings(BaseSettings):
 
 
 class DatabaseSettings(BaseSettings):
-    """Settings for the database."""
+    """Configurações do banco de dados."""
 
     host: str = Field(validation_alias="POSTGRES_HOST")
     port: int = Field(validation_alias="POSTGRES_PORT")
@@ -50,7 +50,7 @@ class DatabaseSettings(BaseSettings):
 
 
 class AuthSettings(BaseSettings):
-    """Settings for authentication."""
+    """Configurações de autenticação."""
 
     secret_key: str = Field(validation_alias="AUTH_SECRET_KEY")
     expiration_seconds: int = Field(validation_alias="AUTH_EXPIRATION_SECONDS")
@@ -62,6 +62,8 @@ class AuthSettings(BaseSettings):
 
 
 class RateLimitSettings(BaseSettings):
+    """Configurações de limitação de requisições."""
+
     enabled: bool = Field(
         default=True,
         validation_alias="RATE_LIMIT_ENABLED",

@@ -1,4 +1,4 @@
-"""The User entity."""
+"""Entidade que representa um usuário."""
 
 from dataclasses import dataclass
 
@@ -6,17 +6,17 @@ from dataclasses import dataclass
 @dataclass
 class User:
     """
-    A user represents an individual who can create and manage tasks.
+    Representa um usuário que pode criar e gerenciar tarefas.
 
-    Attributes:
+    Atributos:
         name: str
-            The name of the user.
-        email: str
-            The email of the user.
+            O nome do usuário.
+        email: str | None
+            O e-mail do usuário.
         password: str | None
-            The password of the user.
+            A senha do usuário.
         id: int | None
-            The ID of the user.
+            O ID do usuário.
     """
 
     name: str

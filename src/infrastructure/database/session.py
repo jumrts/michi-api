@@ -1,9 +1,9 @@
-"""Database engine, session factory, and the get_db dependency."""
+"""Motor do banco de dados, fábrica de sessões e dependência get_db."""
 
 import asyncio
 
 from loguru import logger
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from src.infrastructure.config.settings import database_settings
 
@@ -12,7 +12,7 @@ async_session_factory = async_sessionmaker(engine, expire_on_commit=False)
 
 
 async def check_connection() -> None:
-    """Check the connection to the database on startup."""
+    """Verifica a conexão com o banco de dados durante a inicialização."""
     max_retries = 3
     retry_delay = 1
 
@@ -32,8 +32,3 @@ async def check_connection() -> None:
             )
             await asyncio.sleep(retry_delay)
             retry_delay *= 2
-
-
-async def get_db() -> AsyncSession:
-    async with async_session_factory() as session:
-        yield session

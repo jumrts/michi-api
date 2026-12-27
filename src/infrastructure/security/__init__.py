@@ -1,1 +1,1 @@
-"""Security-related utilities."""
+"""Utilitários relacionados à segurança."""

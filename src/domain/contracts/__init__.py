@@ -1,1 +1,1 @@
-"""Contracts for the entities."""
+"""Contratos relacionado as entidades."""

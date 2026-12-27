@@ -1,48 +1,49 @@
-"""Routes for the Task entity."""
+"""Rotas para as operações relacionadas à entidade de tarefas."""
 
-from typing import Annotated
-
-from fastapi import APIRouter, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter
 
 from src.application.use_cases.tasks.create_task import CreateTask
-from src.infrastructure.database.session import get_db
+from src.domain.entities.task import Task
+from src.infrastructure.config.settings import rate_limit_settings
 from src.infrastructure.repositories.sqlalchemy_task_repository import (
     SQLAlchemyTaskRepository,
 )
 from src.infrastructure.repositories.sqlalchemy_user_repository import (
     SQLAlchemyUserRepository,
 )
-from src.presentation.api.task import Task
+from src.infrastructure.security.rate_limit import limiter
+from src.presentation.dependencies.auth import CurrentUser
+from src.presentation.dependencies.database import DbSession
 
 router = APIRouter(prefix="/tasks")
 
 
-@router.post("/create", response_model=Task)
+@router.post("/create")
+@limiter.limit(rate_limit_settings.default_limit)
 async def create_task(
     title: str,
-    user_id: str,
+    user: CurrentUser,
     due_date: str,
-    db: Annotated[AsyncSession, Depends(get_db)],
+    db: DbSession,
 ) -> Task:
     """
-    Create a new task.
+    Cadastra uma nova tarefa.
 
-    Arguments:
+    Argumentos:
         title: str
-            The title of the task.
+            O título da tarefa.
+        user: CurrentUser
+            O usuário autenticado responsável pelo cadastro.
         due_date: str
-            The due date of the task.
-        user_id: str
-            The ID of the user who created the task.
+            A data limite para conclusão da tarefa.
+        db: DbSession
+            A sessão do banco de dados.
 
-    Returns:
+    Retorna:
         Task
-            The created task.
+            A tarefa cadastrada.
     """
-    use_case = CreateTask(
+    return await CreateTask(
         task_repository=SQLAlchemyTaskRepository(db),
         user_repository=SQLAlchemyUserRepository(db),
-    )
-
-    return await use_case.execute(title=title, due_date=due_date, user_id=user_id)
+    ).execute(title=title, due_date=due_date, user_id=user.id)

@@ -1,4 +1,4 @@
-"""The contract for the Settlement repository."""
+"""Contrato do repositório de pagamentos."""
 
 from abc import ABC, abstractmethod
 
@@ -6,24 +6,24 @@ from src.domain.entities.settlement import Settlement
 
 
 class SettlementRepository(ABC):
-    """The definition of the contract for the Settlement repository."""
+    """Define o contrato do repositório de pagamentos."""
 
     @abstractmethod
     def create(self, income: Settlement) -> None:
-        """Create a new settlement in the database."""
+        """Cria um novo pagamento no banco de dados."""
 
     @abstractmethod
     def get(self) -> list[Settlement]:
-        """Get all setlement from the database."""
+        """Retorna todos os pagamentos do banco de dados."""
 
     @abstractmethod
     def get_by_id(self, income_id: int) -> Settlement:
-        """Get an settlement by its ID from the database."""
+        """Retorna um pagamento pelo seu ID no banco de dados."""
 
     @abstractmethod
     def delete(self, income_id: int) -> None:
-        """Delete an settlement from the database."""
+        """Exclui um pagamento do banco de dados."""
 
     @abstractmethod
     def get_by_user_id(self, user_id: int) -> list[Settlement]:
-        """Get all settlement for a user by its ID from the database."""
+        """Retorna todos os pagamentos de um usuário pelo seu ID no banco de dados."""

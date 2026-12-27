@@ -1,1 +1,1 @@
-"""The use cases for the User entity."""
+"""Casos de uso da entidade usuário."""

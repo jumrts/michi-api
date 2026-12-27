@@ -1,7 +1,7 @@
-"""Base configuration for SQLAlchemy models."""
+"""Configuração base para os modelos SQLAlchemy."""
 
 from sqlalchemy.orm import DeclarativeBase
 
 
 class Base(DeclarativeBase):
-    """Declarative base class that all ORM models inherit from."""
+    """Classe base declarativa da qual todos os modelos ORM herdam."""

@@ -1,13 +1,13 @@
-"""Exceptions for the application."""
+"""Exceções da aplicação."""
 
 
 class NotFoundError(Exception):
-    """Raised when an entity is not found."""
+    """Lançada quando uma entidade não é encontrada."""
 
 
 class AlreadyExistsError(Exception):
-    """Raised when trying to create an entity that already exists."""
+    """Lançada ao tentar criar uma entidade que já existe."""
 
 
 class InvalidCredentialsError(Exception):
-    """Raised when the credentials are invalid."""
+    """Lançada quando as credenciais são inválidas."""

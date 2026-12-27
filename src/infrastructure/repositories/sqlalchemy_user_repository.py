@@ -1,4 +1,4 @@
-"""SQLAlchemy implementation of the User repository."""
+"""Implementação do repositório de usuários utilizando SQLAlchemy."""
 
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,22 +10,22 @@ from src.infrastructure.database.models.user import UserModel
 
 
 class SQLAlchemyUserRepository(UserRepository):
-    """The SQLAlchemy implementation of the User repository."""
+    """Implementação do repositório de usuários utilizando SQLAlchemy."""
 
     def __init__(self, db: AsyncSession):
         self.db = db
 
     async def create(self, user: User) -> User:
         """
-        Create a new user.
+        Cria um novo usuário.
 
-        Arguments:
+        Argumentos:
             user: User
-                The user to create.
+                O usuário a ser criado.
 
-        Returns:
+        Retorna:
             User
-                The created user.
+                O usuário criado.
         """
         model = UserModel(
             name=user.name,
@@ -45,39 +45,39 @@ class SQLAlchemyUserRepository(UserRepository):
 
     async def get(self) -> list[User]:
         """
-        Get all users.
+        Recupera todos os usuários.
 
-        Returns:
+        Retorna:
             list[User]
-                A list of users.
+                Uma lista de usuários.
         """
         return await self.db.execute(UserModel.query.all())
 
     async def get_by_id(self, user_id: int) -> User:
         """
-        Get a user by its ID.
+        Recupera um usuário pelo seu ID.
 
-        Arguments:
+        Argumentos:
             user_id: int
-                The ID of the user to get.
+                O ID do usuário a ser recuperado.
 
-        Returns:
+        Retorna:
             User
-                The user with the given ID.
+                O usuário correspondente ao ID informado.
         """
         return await self.db.execute(UserModel.query.get(user_id))
 
     async def get_by_email(self, email: str) -> User:
         """
-        Get a user by its email.
+        Recupera um usuário pelo seu endereço de e-mail.
 
-        Arguments:
+        Argumentos:
             email: str
-                The email of the user to get.
+                O endereço de e-mail do usuário a ser recuperado.
 
-        Returns:
+        Retorna:
             User
-                The user with the given email.
+                O usuário correspondente ao e-mail informado.
         """
         stmt = select(UserModel).where(UserModel.email == email)
         result = await self.db.execute(stmt)
@@ -86,11 +86,11 @@ class SQLAlchemyUserRepository(UserRepository):
 
     async def update(self, user: User) -> None:
         """
-        Update a user.
+        Atualiza os dados de um usuário.
 
-        Arguments:
+        Argumentos:
             user: User
-                The user to update.
+                O usuário com os dados atualizados.
         """
         stmt = select(UserModel).where(UserModel.id == user.id)
         result = await self.db.execute(stmt)
@@ -109,11 +109,11 @@ class SQLAlchemyUserRepository(UserRepository):
 
     async def delete(self, user_id: int) -> None:
         """
-        Delete a user.
+        Exclui um usuário.
 
-        Arguments:
+        Argumentos:
             user_id: int
-                The ID of the user to delete.
+                O ID do usuário a ser excluído.
         """
         stmt = delete(UserModel).where(UserModel.id == user_id)
 

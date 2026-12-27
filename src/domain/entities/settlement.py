@@ -1,29 +1,29 @@
-""" "The Settlement entity."""
+"""Entidade que representa uma receita."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date
+from decimal import Decimal
 
 
 @dataclass
-class Settlement:
-    """
-    A settlement represents a financial transaction between a user and a debtor.
+class Income:
+    """Representa uma transação financeira que aumenta o patrimônio do usuário.
 
-    Attributes:
+    Atributos:
         user_id: int
-            The ID of the user who created the settlement.
-        debtor_id: int
-            The ID of the debtor associated with the settlement.
-        period: datetime
-            The period for which the settlement is valid.
-        amount: float
-            The amount of the settlement.
-        received: datetime
-            The date and time the settlement was received.
+            O ID do usuário que cadastrou a receita.
+        description: str
+            A descrição da receita.
+        amount: Decimal
+            O valor da receita.
+        period: date
+            A data de referência da receita.
+        id: int | None
+            O ID da receita. Permanece None até que seja salva no banco de dados.
     """
 
     user_id: int
-    debtor_id: int
-    period: datetime
-    amount: float
-    received: datetime
+    description: str
+    amount: Decimal
+    period: date
+    id: int | None = None

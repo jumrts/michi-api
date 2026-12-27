@@ -1,4 +1,4 @@
-"""The Settlement model."""
+"""Modelo que representa um pagamento."""
 
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -7,29 +7,29 @@ from sqlalchemy import ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.infrastructure.database.base import Base
-from src.infrastructure.database.models.debtor import DebtorModel
 
 if TYPE_CHECKING:
+    from src.infrastructure.database.models.debtor import DebtorModel
     from src.infrastructure.database.models.user import UserModel
 
 
 class SettlementModel(Base):
     """
-    The Settlement model.
+    Representa um pagamento no banco de dados.
 
-    Attributes:
+    Atributos:
         id: Mapped[int]
-            The ID of the settlement.
+            O ID do pagamento.
         user_id: Mapped[int]
-            The ID of the user who created the settlement.
+            O ID do usuário que cadastrou o pagamento.
         debtor_id: Mapped[int]
-            The ID of the debtor associated with the settlement.
+            O ID do devedor associado ao pagamento.
         period: Mapped[datetime]
-            The period for which the settlement is valid.
+            A data de referência do pagamento.
         amount: Mapped[float]
-            The amount of the settlement.
+            O valor do pagamento.
         received: Mapped[datetime]
-            The date and time the settlement was received.
+            A data e hora em que o pagamento foi recebido.
     """
 
     __tablename__ = "settlements"

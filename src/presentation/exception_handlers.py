@@ -1,4 +1,4 @@
-"""Exception handlers that translate domain errors into HTTP responses."""
+"""Manipuladores de exceções que convertem erros de domínio em respostas HTTP."""
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -7,7 +7,7 @@ from src.domain.exceptions import AlreadyExistsError, NotFoundError
 
 
 def register_exception_handlers(app: FastAPI) -> None:
-    """Register all domain exception handlers on the given FastAPI app."""
+    """Registra todos os manipuladores de exceções de domínio na aplicação FastAPI informada."""
 
     @app.exception_handler(NotFoundError)
     async def not_found_handler(request: Request, exc: NotFoundError) -> JSONResponse:

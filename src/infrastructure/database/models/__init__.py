@@ -1,4 +1,4 @@
-"""Models for the database."""
+"""Modelos utilizados pelo banco de dados."""
 
 from src.infrastructure.database.models.category import CategoryModel
 from src.infrastructure.database.models.debtor import DebtorModel

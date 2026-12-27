@@ -1,4 +1,4 @@
-"""Create user use case."""
+"""Caso de uso de criação de usuário."""
 
 from src.domain.contracts.user_repository import UserRepository
 from src.domain.entities.user import User
@@ -7,33 +7,38 @@ from src.infrastructure.security.password import hash_password
 
 
 class CreateUser:
-    """Create a new user."""
+    """Cria um novo usuário."""
 
     def __init__(self, user_repository: UserRepository):
-        """Initialize the service with the repository."""
+        """Inicializa o caso de uso com o repositório de usuários."""
         self._user_repository = user_repository
 
     async def execute(self, name: str, email: str, password: str) -> User:
         """
-        Create a new user.
+        Cria um novo usuário.
 
-        Verify that the user does not already exist.
+        Verifica se o usuário já está cadastrado.
 
-        Arguments:
+        Argumentos:
             name: str
-                The name of the user.
+                O nome do usuário.
             email: str
-                The email of the user.
+                O e-mail do usuário.
             password: str
-                The password of the user.
+                A senha do usuário.
 
-        Returns:
+        Retorna:
+            User
+                O usuário criado.
 
+        Levanta:
+            AlreadyExistsError
+                Se já existir um usuário cadastrado com o e-mail informado.
         """
         already_exists = await self._user_repository.get_by_email(email)
 
         if already_exists:
-            raise AlreadyExistsError("User already exists")
+            raise AlreadyExistsError("Não foi possível realizar o cadastro.")
 
         user = User(name=name, email=email, password=hash_password(password))
 
