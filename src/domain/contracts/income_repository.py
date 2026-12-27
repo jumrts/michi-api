@@ -1,7 +1,6 @@
 """Contrato do repositório de receitas."""
 
-from abc import ABC
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 
 from src.domain.entities.income import Income
 

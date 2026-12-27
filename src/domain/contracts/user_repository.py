@@ -1,7 +1,6 @@
 """The contract for the User repository."""
 
-from abc import ABC
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 
 from src.domain.entities.user import User
 

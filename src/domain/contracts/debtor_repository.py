@@ -1,8 +1,6 @@
-
 """Contrato do repositório de devedores."""
 
-from abc import ABC
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 
 from src.domain.entities.settlement import Settlement
 from src.domain.entities.task import Task

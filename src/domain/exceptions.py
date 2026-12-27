@@ -1,4 +1,3 @@
-
 """Exceções da aplicação."""
 
 

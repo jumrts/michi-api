@@ -1,15 +1,16 @@
 """Dependências relacionadas à autenticação de usuários."""
 
 from typing import Annotated
-from fastapi import Depends
-from fastapi import HTTPException
-from fastapi import Request
+
+from fastapi import Depends, HTTPException, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.domain.entities.user import User  
-from src.presentation.dependencies.database import get_db
-from src.infrastructure.repositories.sqlalchemy_user_repository import SQLAlchemyUserRepository
+from src.domain.entities.user import User
+from src.infrastructure.repositories.sqlalchemy_user_repository import (
+    SQLAlchemyUserRepository,
+)
 from src.infrastructure.security.jwt import decode_access_token
+from src.presentation.dependencies.database import get_db
 
 
 async def get_current_user(

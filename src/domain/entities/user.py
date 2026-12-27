@@ -1,4 +1,3 @@
-
 """Entidade que representa um usuário."""
 
 from dataclasses import dataclass

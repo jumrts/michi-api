@@ -6,6 +6,7 @@ from src.domain.contracts.income_repository import IncomeRepository
 from src.domain.entities.income import Income
 from src.infrastructure.database.models.income import IncomeModel
 
+
 class SQLAlchemyIncomeRepository(IncomeRepository):
     """Implementação do repositório de receitas utilizando SQLAlchemy."""
 
@@ -30,7 +31,7 @@ class SQLAlchemyIncomeRepository(IncomeRepository):
             user_id=user_id,
             description=income.description,
             amount=income.amount,
-            periodi=income.period
+            periodi=income.period,
         )
 
         self.db.add(model)
@@ -41,5 +42,5 @@ class SQLAlchemyIncomeRepository(IncomeRepository):
             id=model.id,
             description=model.description,
             amount=model.amount,
-            period=model.period
+            period=model.period,
         )

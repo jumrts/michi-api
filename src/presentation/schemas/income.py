@@ -1,8 +1,9 @@
 """Esquemas de dados relacionados às receitas."""
 
-from pydantic import BaseModel
 from datetime import date
 from decimal import Decimal
+
+from pydantic import BaseModel
 
 
 class CreateIncomeRequest(BaseModel):

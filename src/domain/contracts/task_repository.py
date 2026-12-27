@@ -1,8 +1,6 @@
-
 """Contrato do repositório de tarefas."""
 
-from abc import ABC
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 
 from src.domain.entities.task import Task
 

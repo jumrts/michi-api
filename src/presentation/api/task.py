@@ -3,13 +3,17 @@
 from fastapi import APIRouter
 
 from src.application.use_cases.tasks.create_task import CreateTask
-from src.presentation.dependencies.database import DbSession
+from src.domain.entities.task import Task
 from src.infrastructure.config.settings import rate_limit_settings
+from src.infrastructure.repositories.sqlalchemy_task_repository import (
+    SQLAlchemyTaskRepository,
+)
+from src.infrastructure.repositories.sqlalchemy_user_repository import (
+    SQLAlchemyUserRepository,
+)
 from src.infrastructure.security.rate_limit import limiter
 from src.presentation.dependencies.auth import CurrentUser
-from src.infrastructure.repositories.sqlalchemy_task_repository import SQLAlchemyTaskRepository
-from src.infrastructure.repositories.sqlalchemy_user_repository import SQLAlchemyUserRepository
-from src.domain.entities.task import Task
+from src.presentation.dependencies.database import DbSession
 
 router = APIRouter(prefix="/tasks")
 
@@ -42,8 +46,4 @@ async def create_task(
     return await CreateTask(
         task_repository=SQLAlchemyTaskRepository(db),
         user_repository=SQLAlchemyUserRepository(db),
-    ).execute(
-        title=title,
-        due_date=due_date, 
-        user_id=user.id
-    )
+    ).execute(title=title, due_date=due_date, user_id=user.id)

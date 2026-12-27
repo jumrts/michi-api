@@ -1,7 +1,7 @@
 """Esquemas de dados relacionados aos usuários."""
 
-from pydantic import BaseModel
-from pydantic import EmailStr
+from pydantic import BaseModel, EmailStr
+
 
 class CreateUserRequest(BaseModel):
     """Esquema de requisição para cadastrar um novo usuário.

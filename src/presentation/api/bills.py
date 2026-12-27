@@ -2,11 +2,6 @@
 
 from fastapi import APIRouter
 
-from src.infrastructure.config.settings import rate_limit_settings
-from src.infrastructure.security.rate_limit import limiter
-
-
-
 router = APIRouter(prefix="/bills")
 
 # @router.post("/create")

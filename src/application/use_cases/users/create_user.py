@@ -1,4 +1,3 @@
-
 """Caso de uso de criação de usuário."""
 
 from src.domain.contracts.user_repository import UserRepository
